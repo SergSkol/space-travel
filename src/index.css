@@ -50,6 +50,25 @@ body {
   text-decoration: underline;
 }
 
+.statusMessage {
+  padding: 20px 50px;
+  font-size: 1rem;
+}
+
+.statusError {
+  color: #b00020;
+}
+
+.retryBtn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid rgb(24, 162, 184);
+  background-color: rgb(24, 162, 184);
+  color: #fff;
+  cursor: pointer;
+}
+
 .rocketsList {
   padding-right: 40px;
 }
@@ -76,6 +95,7 @@ body {
   padding: 10px;
   border-radius: 5%;
   border: 1px solid rgb(222, 226, 230);
+  cursor: pointer;
 }
 
 .rocketBtnReserve {
@@ -90,14 +110,15 @@ body {
 .missionRow,
 .missionHeader {
   display: grid;
-  grid-template-columns: 10% 65% 10% 15%;
+  grid-template-columns: 15% 60% 12% 13%;
   grid-gap: 10px;
   border: 1px solid rgb(222, 226, 230);
+  padding: 10px;
+  align-items: center;
 }
 
 .missionHeader {
   font-weight: 700;
-  padding: 10px 0 10px 0;
 }
 
 .missionRow:nth-child(even) {
@@ -107,13 +128,12 @@ body {
 
 .missionStatusTrue,
 .missionStatusFalse {
+  display: inline-block;
   text-align: center;
-  position: relative;
-  top: 20%;
   color: #fff;
-  padding: 10px;
-  border-radius: 10%;
-  border: 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
 }
 
 .missionStatusTrue {
@@ -127,10 +147,9 @@ body {
 .missionBtnLeave,
 .missionBtnJoin {
   text-align: center;
-  position: relative;
-  top: 20%;
   padding: 10px;
-  border-radius: 10%;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 .missionBtnLeave {
@@ -162,4 +181,8 @@ body {
   list-style: none;
   border: 1px solid rgb(222, 226, 230);
   padding: 10px 0 10px 20px;
+}
+
+.emptyMessage {
+  color: dimgrey;
 }
