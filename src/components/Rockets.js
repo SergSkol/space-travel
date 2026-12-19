@@ -1,12 +1,35 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { reserveRocketAction, cancelRocketAction } from '../redux/rockets/rockets';
+import { getRocketsFromAPI } from './API';
+import fallbackLogo from './planet.png';
 
 const Rockets = () => {
   const dispatch = useDispatch();
-  const rocketsState = useSelector((state) => state.rockets);
+  const { items: rockets, status, error } = useSelector((state) => state.rockets);
 
-  const rockets = [].concat(...rocketsState);
+  if (status === 'loading' || status === 'idle') {
+    return <p className="statusMessage">Loading rockets...</p>;
+  }
+
+  if (status === 'failed') {
+    return (
+      <div className="statusMessage statusError">
+        <p>{`Failed to load rockets: ${error}`}</p>
+        <button
+          type="button"
+          className="retryBtn"
+          onClick={() => dispatch(getRocketsFromAPI())}
+        >
+          Retry
+        </button>
+      </div>
+    );
+  }
+
+  if (rockets.length === 0) {
+    return <p className="statusMessage">No rockets found.</p>;
+  }
 
   return (
     <ul className="rocketsList">
@@ -15,8 +38,12 @@ const Rockets = () => {
           <div>
             <img
               className="rocketImage"
-              src={rocket.flickr_images[0]}
-              alt="rocket"
+              src={rocket.flickr_images?.[0] || fallbackLogo}
+              alt={rocket.rocket_name}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = fallbackLogo;
+              }}
             />
           </div>
           <div className="rocketDetails">
