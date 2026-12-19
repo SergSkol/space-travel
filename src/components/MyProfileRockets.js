@@ -1,23 +1,26 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 
-const MyProfile = () => {
-  const rocketsState = useSelector((state) => state.rockets);
-
-  const rockets = [].concat(...rocketsState);
+const MyProfileRockets = () => {
+  const rockets = useSelector((state) => state.rockets.items);
+  const reservedRockets = rockets.filter((rocket) => rocket.reserved);
 
   return (
     <div className="myProfileRockets">
       <h3 className="myRocketHeader">My Rockets</h3>
-      <ul className="myRocketsList">
-        {rockets
-          .filter((rocket) => rocket.reserved)
-          .map((filteredRocket) => (
-            <li className="myRocketItem" key={filteredRocket.id}>{filteredRocket.rocket_name}</li>
+      {reservedRockets.length === 0 ? (
+        <p className="emptyMessage">No rockets reserved yet.</p>
+      ) : (
+        <ul className="myRocketsList">
+          {reservedRockets.map((filteredRocket) => (
+            <li className="myRocketItem" key={filteredRocket.id}>
+              {filteredRocket.rocket_name}
+            </li>
           ))}
-      </ul>
+        </ul>
+      )}
     </div>
   );
 };
 
-export default MyProfile;
+export default MyProfileRockets;

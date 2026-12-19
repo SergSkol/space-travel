@@ -1,35 +1,47 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import logo from './planet.png';
 
-const NavBar = () => (
-  <nav className="navBar">
-    <a href="/">
-      <img src={logo} className="App-logo" alt="logo" />
-    </a>
-    <h1>Space Travelers` Hub</h1>
-    <ul className="navMenu">
-      <li>
-        <NavLink
-          to="/rockets"
-          className="navItem"
-          activeclassname="active"
-        >
-          Rockets
-        </NavLink>
-      </li>
-      <li>
-        <NavLink to="/missions" className="navItem" activeclassname="active">
-          Missions
-        </NavLink>
-      </li>
-      <li>
-        <NavLink to="/myprofile" className="navItem navItemMyProfile" activeclassname="active">
-          My Profile
-        </NavLink>
-      </li>
-    </ul>
-  </nav>
-);
+const NavBar = () => {
+  const { pathname } = useLocation();
+  const isRocketsActive = pathname === '/' || pathname === '/rockets';
+
+  return (
+    <nav className="navBar">
+      <Link to="/">
+        <img src={logo} className="App-logo" alt="logo" />
+      </Link>
+      <h1>Space Travelers&apos; Hub</h1>
+      <ul className="navMenu">
+        <li>
+          <NavLink
+            to="/rockets"
+            className={({ isActive }) => (isActive || isRocketsActive ? 'navItem active' : 'navItem')}
+          >
+            Rockets
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="/missions"
+            className={({ isActive }) => (isActive ? 'navItem active' : 'navItem')}
+          >
+            Missions
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="/myprofile"
+            className={({ isActive }) => (isActive
+              ? 'navItem navItemMyProfile active'
+              : 'navItem navItemMyProfile')}
+          >
+            My Profile
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
+  );
+};
 
 export default NavBar;

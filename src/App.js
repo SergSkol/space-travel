@@ -9,13 +9,13 @@ import { getRocketsFromAPI } from './components/API';
 
 const App = () => {
   const dispatch = useDispatch();
-  const rocketsState = useSelector((state) => state.rockets) || [];
+  const rocketsStatus = useSelector((state) => state.rockets.status);
 
   useEffect(() => {
-    if (rocketsState.length === 0) {
+    if (rocketsStatus === 'idle') {
       dispatch(getRocketsFromAPI());
     }
-  }, [dispatch, rocketsState.length]);
+  }, [dispatch, rocketsStatus]);
 
   return (
     <BrowserRouter>
